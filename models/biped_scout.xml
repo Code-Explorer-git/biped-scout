@@ -1,0 +1,94 @@
+<mujoco model="Biped Scout - planar">
+  <!-- Front is +X. The floating torso can translate in X/Z and pitch about Y. -->
+  <compiler angle="degree"/>
+  <option timestep=".002" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1040" offheight="760"/>
+    <headlight ambient=".35 .35 .35" diffuse=".47 .47 .47" specular=".2 .2 .2"/>
+  </visual>
+  <default>
+    <joint type="hinge" axis="0 1 0" damping="1" armature=".025"/>
+    <geom contype="2" conaffinity="0" friction=".95 .01 .001" solref=".012 1"/>
+    <motor ctrlrange="-1 1" ctrllimited="true"/>
+    <default class="trim"><geom mass="0" contype="0" conaffinity="0"/></default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".28 .40 .51" rgb2=".66 .77 .84" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" width="256" height="256" rgb1=".68 .74 .77" rgb2=".61 .68 .71"/>
+    <material name="ground" texture="grid" texrepeat="16 16" reflectance="0"/>
+    <material name="shell" rgba=".84 .91 .93 1" specular=".40" shininess=".45"/>
+    <material name="joint" rgba=".14 .20 .27 1"/>
+    <material name="sole" rgba=".11 .15 .20 1"/>
+    <material name="panel" rgba=".045 .10 .16 1" shininess=".6"/>
+    <material name="blue" rgba=".05 .71 .83 1" emission=".13"/>
+    <material name="amber" rgba=".96 .47 .10 1" emission=".14"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="1 -2 4" dir="-.28 .45 -1" diffuse=".70 .70 .70"/>
+    <light directional="true" castshadow="false" dir=".5 -.7 -.5" diffuse=".32 .37 .43"/>
+    <geom name="floor" type="plane" size="12 12 .1" contype="1" conaffinity="2" material="ground"/>
+    <body name="torso" pos="0 0 1.005">
+      <joint name="rootx" type="slide" axis="1 0 0" damping="0" armature="0"/>
+      <joint name="rootz" type="slide" axis="0 0 1" damping="0" armature="0"/>
+      <joint name="pitch" damping="0" armature="0"/>
+      <geom name="hull" type="box" size=".145 .205 .126" material="shell" mass="4.55"/>
+      <geom class="trim" type="box" pos="-.017 0 -.118" size=".123 .198 .035" material="joint"/>
+      <geom class="trim" type="box" pos=".146 0 .03" size=".010 .145 .068" material="panel"/>
+      <geom class="trim" type="box" pos=".157 -.054 .039" size=".004 .033 .012" material="blue"/>
+      <geom class="trim" type="box" pos=".157 .054 .039" size=".004 .033 .012" material="blue"/>
+      <geom class="trim" type="box" pos=".017 0 .138" size=".097 .144 .018" material="joint"/>
+      <geom class="trim" type="box" pos="-.149 0 -.005" size=".028 .142 .088" material="joint"/>
+      <camera name="side" mode="track" pos="0 -3 -.18" xyaxes="1 0 0 0 0 1"/>
+
+      <body name="right_thigh" pos="0 -0.139 -.15">
+        <joint name="right_hip" range="-70 70"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -.335" size=".054" material="shell" mass=".88"/>
+        <geom class="trim" type="sphere" size=".072" material="joint"/>
+        <geom class="trim" type="box" pos=".051 0 -.18" size=".009 .029 .082" material="blue"/>
+        <body name="right_shin" pos="0 0 -.38">
+          <joint name="right_knee" range="0 135"/>
+          <geom type="capsule" fromto="0 0 -.055 0 0 -.331" size=".046" material="shell" mass=".65"/>
+          <geom class="trim" type="sphere" size=".062" material="joint"/>
+          <geom class="trim" type="cylinder" pos="0 -0.05560000000000001 0" euler="90 0 0" size=".033 .011" material="blue"/>
+          <geom class="trim" type="box" pos=".043 0 -.185" size=".009 .025 .060" material="blue"/>
+          <body name="right_foot" pos="0 0 -.38">
+            <joint name="right_ankle" range="-50 50"/>
+            <geom name="right_sole_contact" type="box" pos=".045 0 -.043" size=".128 .071 .037" material="sole" mass=".42" friction="1.35 .015 .002"/>
+            <geom class="trim" type="box" pos=".052 0 -.009" size=".115 .066 .025" material="shell"/>
+            <geom class="trim" type="box" pos=".134 0 -.004" size=".024 .062 .025" material="blue"/>
+            <geom class="trim" type="sphere" pos="0 0 .005" size=".049" material="joint"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="left_thigh" pos="0 0.139 -.15">
+        <joint name="left_hip" range="-70 70"/>
+        <geom type="capsule" fromto="0 0 -.045 0 0 -.335" size=".054" material="shell" mass=".88"/>
+        <geom class="trim" type="sphere" size=".072" material="joint"/>
+        <geom class="trim" type="box" pos=".051 0 -.18" size=".009 .029 .082" material="amber"/>
+        <body name="left_shin" pos="0 0 -.38">
+          <joint name="left_knee" range="0 135"/>
+          <geom type="capsule" fromto="0 0 -.055 0 0 -.331" size=".046" material="shell" mass=".65"/>
+          <geom class="trim" type="sphere" size=".062" material="joint"/>
+          <geom class="trim" type="cylinder" pos="0 0.05560000000000001 0" euler="90 0 0" size=".033 .011" material="amber"/>
+          <geom class="trim" type="box" pos=".043 0 -.185" size=".009 .025 .060" material="amber"/>
+          <body name="left_foot" pos="0 0 -.38">
+            <joint name="left_ankle" range="-50 50"/>
+            <geom name="left_sole_contact" type="box" pos=".045 0 -.043" size=".128 .071 .037" material="sole" mass=".42" friction="1.35 .015 .002"/>
+            <geom class="trim" type="box" pos=".052 0 -.009" size=".115 .066 .025" material="shell"/>
+            <geom class="trim" type="box" pos=".134 0 -.004" size=".024 .062 .025" material="amber"/>
+            <geom class="trim" type="sphere" pos="0 0 .005" size=".049" material="joint"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="right_hip_motor" joint="right_hip" gear="90"/>
+    <motor name="right_knee_motor" joint="right_knee" gear="75"/>
+    <motor name="right_ankle_motor" joint="right_ankle" gear="48"/>
+    <motor name="left_hip_motor" joint="left_hip" gear="90"/>
+    <motor name="left_knee_motor" joint="left_knee" gear="75"/>
+    <motor name="left_ankle_motor" joint="left_ankle" gear="48"/>
+  </actuator>
+</mujoco>
